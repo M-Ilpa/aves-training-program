@@ -1,25 +1,11 @@
 import os
 from dotenv import load_dotenv
-from smolagents import CodeAgent,  DuckDuckGoSearchTool, LiteLLMModel, tool, GradioUI
-import datetime
-import pytz
+from smolagents import CodeAgent,  DuckDuckGoSearchTool, LiteLLMModel, tool
 from tools.final_answer import FinalAnswerTool
 from tools.check_website_health import check_website_health
+from tools.get_current_time_in_timezone import get_current_time_in_timezone
 
 
-
-@tool
-def get_current_time_in_timezone(timezone: str) -> str:
-    """A tool that fetches the current local time in a specified timezone.
-    Args:
-        timezone: A string representing a valid timezone (e.g., 'America/New_York').
-    """
-    try:
-        tz = pytz.timezone(timezone)
-        local_time = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
-        return f"The current local time in {timezone} is: {local_time}"
-    except Exception as e:
-        return f"Error fetching time for timezone '{timezone}': {str(e)}"
 
 
 final_answer = FinalAnswerTool() 
@@ -32,6 +18,7 @@ model = LiteLLMModel(
     model_id="gemini/gemini-3.1-flash-lite",
     api_key=gemini_key,
     extra_headers={"x-goog-api-key": gemini_key},
+    reasoning_effort="none",
 )
  
 agent = CodeAgent(
