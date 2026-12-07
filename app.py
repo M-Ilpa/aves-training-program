@@ -4,18 +4,14 @@ from smolagents import CodeAgent,  DuckDuckGoSearchTool, LiteLLMModel, tool
 from tools.final_answer import FinalAnswerTool
 from tools.check_website_health import check_website_health
 from tools.get_current_time_in_timezone import get_current_time_in_timezone
-
-
-
-
-final_answer = FinalAnswerTool() 
-search_tool = DuckDuckGoSearchTool()
+from tools.ask_qwen import ask_qwen
+from tools.sql_reflection import run_sql_reflection
 
 load_dotenv(override=True)
 gemini_key = os.environ.get("GEMINI_API_KEY")
 
 model = LiteLLMModel(
-    model_id="gemini/gemini-3.1-flash-lite",
+    model_id="gemini/gemini-3.5-flash-lite",
     api_key=gemini_key,
     extra_headers={"x-goog-api-key": gemini_key},
     reasoning_effort="none",
@@ -23,9 +19,16 @@ model = LiteLLMModel(
  
 agent = CodeAgent(
     model=model,
-    tools=[final_answer,  get_current_time_in_timezone, search_tool, check_website_health],
+    tools=[
+        FinalAnswerTool(),
+        get_current_time_in_timezone,
+        DuckDuckGoSearchTool(),
+        check_website_health,
+        ask_qwen,
+        run_sql_reflection
+        ],
     additional_authorized_imports=["*"],
-    max_steps=3,
+    max_steps=10,
     verbosity_level=1,
 )
 
@@ -39,3 +42,10 @@ while True:
 
     result = agent.run(user_prompt)
     print(f"\nFinal Answer:\n{result}\n")
+
+
+
+def run_app(prompt: str):
+    result = agent.run(prompt)
+    print(result)
+    return result
