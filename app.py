@@ -6,7 +6,6 @@ from tools.check_website_health import check_website_health
 from tools.get_current_time_in_timezone import get_current_time_in_timezone
 from tools.ask_qwen import ask_qwen
 from tools.sql_reflection import run_sql_reflection
-from tools.image_generation_tool import image_generation_tool
 from img_manger import images
 
 load_dotenv(override=True)
@@ -28,7 +27,6 @@ agent = CodeAgent(
         check_website_health,
         ask_qwen,
         run_sql_reflection,
-        image_generation_tool,
         ],
     additional_authorized_imports=["*"],
     max_steps=10,
