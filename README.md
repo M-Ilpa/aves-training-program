@@ -30,11 +30,29 @@ Andrew Ng Agentic AI — All modules completed.
 
 ## Current Focus
 
-**Hermes and MCP**
+### Hermes and MCP
 
 Started exploring Hermes and attempted to integrate a locally hosted Ollama model (`qwen2.5-coder:3b`). However, the integration encountered a context-window compatibility limitation (**32K tokens vs. Hermes' 64K minimum**).
 
-Returning to the original **Nous Portal** model while setting up Hermes inside **WSL2** instead of Windows, as required by the training plan.
+Planning to return to the original **Nous Portal** model while setting up Hermes inside **WSL2** instead of Windows, as required by the training plan.
+
+### React AI Chatbot — Chat-React
+
+Built a simple AI chatbot using React and Hermes, connected to an OpenAI-compatible API.
+
+**Features:**
+- AI chat interface.
+- Streaming responses.
+- Conversation history.
+- Basic Markdown support.
+- Clear chat functionality.
+- Configurable model and API endpoint.
+
+**Technologies:** React, JavaScript, CSS, Fetch API.
+
+---
+
+## Test Cases & Results
 
 ---
 
