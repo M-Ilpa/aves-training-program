@@ -54,10 +54,6 @@ Built a simple AI chatbot using React and Hermes, connected to an OpenAI-compati
 
 ## Test Cases & Results
 
----
-
-## Test Cases & Results
-
 ### Test Case 1: Sales by Color (Reflection Comparison)
 
 Runs `run_sql_reflection` to query total sales by product color and plots **Initial Output (v1)** vs. **Final Refined Output** side-by-side.
