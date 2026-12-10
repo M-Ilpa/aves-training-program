@@ -1,3 +1,9 @@
 smolagents[litellm]
 requests
 pytz
+google-genai
+python-dotenv
+ollama
+pandas
+matplotlib
+ipython

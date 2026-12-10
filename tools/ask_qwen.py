@@ -13,11 +13,13 @@ def ask_qwen(prompt: str) -> str:
     Returns:
         Qwen's response as text.
     """
-    response = ollama.chat(
-        model="qwen2.5:1.5b",
-        messages=[
-            {"role": "user", "content": prompt}
-        ]
-    )
-
-    return response["message"]["content"]
+    try:
+        response = ollama.chat(
+            model="qwen2.5:1.5b",
+            messages=[
+                {"role": "user", "content": prompt}
+            ]
+        )
+        return response["message"]["content"]
+    except Exception as e:
+        return f"Local Qwen unavailable: {e}"

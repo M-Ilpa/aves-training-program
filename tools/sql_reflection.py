@@ -58,8 +58,14 @@ def reflect_and_refine(question: str, sql_v1: str, df_output, schema: str) -> tu
         ),
     )
     raw_text = (response.text or "").strip().removeprefix("```json").removesuffix("```").strip()
-    data = json.loads(raw_text)
-    return data["feedback"], data["refined_sql"]
+    try:
+        data = json.loads(raw_text)
+        feedback = data["feedback"]
+        refined_sql = data["refined_sql"]
+    except (json.JSONDecodeError, KeyError, TypeError):
+        return "Reflection output was not parseable; keeping the previous query.", sql_v1
+    return feedback, refined_sql
+
 
 @tool
 def run_sql_reflection(question: str) -> str:
