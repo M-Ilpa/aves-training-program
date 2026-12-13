@@ -50,7 +50,7 @@ The agent is a `smolagents` CLI app. It can also call tools from a separate MCP 
 |---|---|
 | `ping_server` | Health check |
 | `sql_reflection` | Answers a question about `products.db` with query reflection |
-| `website_health` | TLS certificate and security headers for a URL |
+| `website_health` | Checks a site is online: HTTP status, response time, and whether the URL uses HTTPS |
 | `current_time` | Current time in a timezone |
 | `qwen` | Asks the local Ollama Qwen model |
 
