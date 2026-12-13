@@ -32,7 +32,7 @@ Andrew Ng Agentic AI — All modules completed.
 
 ### Hermes and MCP
 
-Hermes is now running in WSL2 with the Nous Portal model `solar-mini-4-5:free`. An earlier attempt to run a locally hosted Ollama model (`qwen2.5-coder:3b`) hit a context-window limitation (**32K tokens vs. Hermes' 64K minimum**).
+Hermes is now running in WSL2 with the Nous Portal model `solar-mini-4-5:free`. An earlier attempt to run a locally hosted Ollama model didn't work.
 
 ---
 
