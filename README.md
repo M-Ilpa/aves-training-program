@@ -42,6 +42,31 @@ Every Friday 17:00 a scheduled job pulls `~/aves-training-program`, commits any 
 
 ---
 
+## My-smolagent project (MCP server)
+
+The agent is a `smolagents` CLI app. It can also call tools from a separate MCP server (`mcp_server.py`) that it spawns as a child process over stdio.
+
+| Tool | Does |
+|---|---|
+| `ping_server` | Health check |
+| `sql_reflection` | Answers a question about `products.db` with query reflection |
+| `website_health` | TLS certificate and security headers for a URL |
+| `current_time` | Current time in a timezone |
+| `qwen` | Asks the local Ollama Qwen model |
+
+`app.py` starts the server with the project venv Python, passes the environment, reads the tools with `MCPClient`, and adds them to the `CodeAgent`. Everything runs inside the `with` block because the connection only lives there.
+
+### Running it (uv)
+
+```
+uv sync
+uv run app.py "your question"
+```
+
+`uv` manages the environment through `pyproject.toml`/`uv.lock`. `mcp[cli]<2` is pinned because mcp 2.x renamed `FastMCP` to `MCPServer`, and `smolagents[mcp]` provides `mcpadapt`. Run uv on Windows — the `.venv` is Windows-side and WSL cannot use it.
+
+---
+
 ## Test Cases & Results
 
 ### Test Case 1: Sales by Color (Reflection Comparison)
