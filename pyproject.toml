@@ -1,0 +1,21 @@
+[project]
+name = "my-smolagent"
+version = "0.1.0"
+description = "Smolagents CLI agent with SQL reflection, website health, timezone, Qwen and MCP tools"
+readme = "README.md"
+authors = [{ name = "M-Ilpa", email = "mazen.ilpa2007@gmail.com" }]
+requires-python = ">=3.14"
+dependencies = [
+    "smolagents[mcp,litellm]>=1.26.0",
+    "mcp[cli]<2",
+    "python-dotenv",
+    "google-genai",
+    "ollama",
+    "ddgs",
+    "pytz",
+    "pandas",
+    "tabulate",
+    "matplotlib",
+    "ipython",
+    "requests",
+]
