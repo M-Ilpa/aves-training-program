@@ -36,6 +36,12 @@ Hermes is now running in WSL2 with the Nous Portal model `solar-mini-4-5:free`. 
 
 ---
 
+## Automated weekly sync
+
+Every Friday 17:00 a scheduled job pulls `~/aves-training-program`, commits any real changes as `Hermes: weekly sync <date>`, and pushes. It only watches that WSL clone, so edits made on Windows need to be in it first.
+
+---
+
 ## Test Cases & Results
 
 ### Test Case 1: Sales by Color (Reflection Comparison)
